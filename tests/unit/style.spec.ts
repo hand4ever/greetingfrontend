@@ -24,4 +24,10 @@ describe('app shell layout', () => {
     const block = styleCss.slice(styleCss.indexOf('.content'))
     expect(block).toContain('flex: 1')
   })
+
+  it('.layout columns use minmax(0, 1fr) so the right response panel keeps a constant width across placeholder/result states (FR-006)', () => {
+    const block = styleCss.slice(styleCss.indexOf('.layout'))
+    expect(block).toContain('minmax(0, 1fr)')
+    expect(block).not.toContain('grid-template-columns: 1fr 1fr')
+  })
 })

@@ -109,7 +109,11 @@ body {
 
 .layout {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  /* minmax(0, 1fr) instead of 1fr: each track has a 0 minimum so columns
+     stay equal and the right response panel keeps a constant width between
+     its placeholder state and the post-send result state (no horizontal
+     jitter). Plain 1fr uses an auto minimum that expands to content. */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 1.5rem;
   align-items: start;
 }
