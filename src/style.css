@@ -351,3 +351,120 @@ body {
   text-align: center;
   padding: 2rem 0;
 }
+
+/* ---- Shared top navigation ---- */
+.top-nav {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.nav-link {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #475569;
+  font-weight: 600;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+}
+
+.nav-link.router-link-active {
+  color: #fff;
+  background: #2563eb;
+  border-color: #2563eb;
+}
+
+/* ---- Common 系统信息页 ---- */
+.common-view h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.common-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.reload-btn {
+  padding: 0.5rem 1.1rem;
+  border: 1px solid #2563eb;
+  border-radius: 8px;
+  background: #fff;
+  color: #2563eb;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.reload-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.kv {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.25rem 0;
+  font-size: 0.92rem;
+}
+
+.kv-key {
+  flex: 0 0 96px;
+  color: #64748b;
+}
+
+.kv-val {
+  color: #0f172a;
+  word-break: break-all;
+}
+
+.changelog {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.changelog-item {
+  display: flex;
+  gap: 0.75rem;
+  font-size: 0.92rem;
+}
+
+.changelog-date {
+  flex: 0 0 100px;
+  color: #2563eb;
+}
+
+.changelog-content {
+  color: #334155;
+  word-break: break-all;
+}
+
+.settings {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.settings th,
+.settings td {
+  text-align: left;
+  padding: 0.5rem 0.6rem;
+  border-bottom: 1px solid #e2e8f0;
+  word-break: break-all;
+}
+
+.settings th {
+  color: #475569;
+  font-weight: 600;
+}
+
+.empty {
+  margin: 0;
+  color: #94a3b8;
+}
