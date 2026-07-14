@@ -115,11 +115,13 @@ body {
 
 .layout {
   display: grid;
-  /* minmax(0, 1fr) instead of 1fr: each track has a 0 minimum so columns
-     stay equal and the right response panel keeps a constant width between
-     its placeholder state and the post-send result state (no horizontal
-     jitter). Plain 1fr uses an auto minimum that expands to content. */
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  /* Fixed three-column layout (left-nav / middle-request / right-response):
+     each request/response panel is locked at 400px so the right panel never
+     changes width between placeholder and result states (FR-006). The 180px
+     side-nav in .app-shell forms the leftmost column, giving:
+       180px (nav) | gap | 400px (request) | gap | 400px (response)
+     All three widths are immutable regardless of viewport size. */
+  grid-template-columns: 400px 480px;
   gap: 1.5rem;
   align-items: start;
 }
@@ -139,6 +141,7 @@ body {
 }
 
 .field {
+  width: 100%;
   margin-bottom: 1rem;
 }
 
@@ -313,6 +316,8 @@ body {
 }
 
 .status-bar {
+  width: 100%;
+  box-sizing: border-box;
   padding: 0.6rem 0.85rem;
   border-radius: 8px;
   font-weight: 600;
@@ -332,6 +337,8 @@ body {
 }
 
 .error-region {
+  width: 100%;
+  box-sizing: border-box;
   background: #fef2f2;
   border: 1px solid #fecaca;
   border-radius: 8px;

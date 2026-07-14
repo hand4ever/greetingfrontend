@@ -25,10 +25,9 @@ describe('app shell layout', () => {
     expect(block).toContain('flex: 1')
   })
 
-  it('.layout columns use minmax(0, 1fr) so the right response panel keeps a constant width across placeholder/result states (FR-006)', () => {
+  it('.layout columns use fixed 400px widths so the right response panel keeps a constant width across placeholder/result states (FR-006)', () => {
     const block = styleCss.slice(styleCss.indexOf('.layout'))
-    expect(block).toContain('minmax(0, 1fr)')
-    expect(block).not.toContain('grid-template-columns: 1fr 1fr')
+    expect(block).toContain('grid-template-columns: 400px 480px')
   })
 
   it(':root reserves a scrollbar gutter so the layout width never shifts when the page scrollbar toggles (FR-006)', () => {

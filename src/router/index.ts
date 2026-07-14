@@ -7,7 +7,7 @@ import CommonDebugView from '@/views/CommonDebugView.vue'
 export const router = createRouter({
   history: createWebHistory(),
   routes: [
-    { path: '/', redirect: '/demo' },
+    { path: '/', redirect: '/common' },
     { path: '/demo', name: 'demo', component: DemoView },
     { path: '/common', name: 'common', component: CommonView },
     { path: '/common/debug', name: 'common-debug', component: CommonDebugView },
