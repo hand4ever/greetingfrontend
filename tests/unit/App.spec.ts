@@ -18,12 +18,15 @@ function makeRouter() {
   })
 }
 
-describe('App top navigation', () => {
-  it('renders three nav links including Common 联调 pointing to /common/debug (US2)', () => {
+describe('App side navigation', () => {
+  it('renders a left vertical side-nav with three nav links (US1)', () => {
     const router = makeRouter()
     const wrapper = mount(App, { global: { plugins: [router] } })
 
-    const links = wrapper.findAll('.nav-link')
+    const sideNav = wrapper.find('[data-testid="side-nav"]')
+    expect(sideNav.exists()).toBe(true)
+
+    const links = sideNav.findAll('.nav-link')
     expect(links).toHaveLength(3)
 
     const texts = links.map((l) => l.text())
@@ -35,7 +38,7 @@ describe('App top navigation', () => {
     expect(debugLink?.attributes('href')).toContain('/common/debug')
   })
 
-  it('only the active link is highlighted after navigating; nav structure unchanged (US3)', async () => {
+  it('only the active link is highlighted after navigating (US2)', async () => {
     const router = makeRouter()
     router.push('/demo')
     await router.isReady()
@@ -45,7 +48,8 @@ describe('App top navigation', () => {
     await router.push('/common')
     await flushPromises()
 
-    const links = wrapper.findAll('.nav-link')
+    const sideNav = wrapper.find('[data-testid="side-nav"]')
+    const links = sideNav.findAll('.nav-link')
     expect(links).toHaveLength(3)
     expect(links[0].classes()).not.toContain('router-link-active')
     expect(links[1].classes()).toContain('router-link-active')
