@@ -7,8 +7,8 @@
 ## C1. 顶部导航契约(App.vue)
 
 - 容器 `.top-nav` 含 3 个 `router-link`,顺序:
-  1. `系统信息` → `/common`
-  2. `Demo 联调` → `/demo`
+  1. `Demo 联调` → `/demo`
+  2. `系统信息` → `/common`
   3. `Common 联调`(新增)→ `/common/debug`
 - 激活项(`.router-link-active`)高亮;切换仅改变高亮,不改导航行高度/位置。
 - **固定性**:`.top-nav` 吸顶(`position: sticky; top: 0`;带背景色与不透明),页面切换与滚动时相对视口零位移(对应 FR-005/FR-006)。

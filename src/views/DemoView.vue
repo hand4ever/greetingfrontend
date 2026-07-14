@@ -37,8 +37,8 @@ function onSave(): void {
     <div class="layout">
       <!-- 左:请求编辑区 -->
       <div class="panel left">
-        <!-- 请求操作行:发送按钮置于最左,与方法 / URL 同行(对应 FR-001) -->
-        <div class="field row request-actions" data-testid="request-actions">
+        <!-- 发送按钮置顶:位于接口列表 / 输入字段之上(对应 FR-001) -->
+        <div class="actions">
           <button
             type="button"
             data-testid="send"
@@ -48,10 +48,6 @@ function onSave(): void {
           >
             {{ loading ? '发送中…' : '发送' }}
           </button>
-          <select v-model="method" data-testid="method" class="method-select">
-            <option v-for="m in methods" :key="m" :value="m">{{ m }}</option>
-          </select>
-          <input v-model="url" data-testid="url" class="url-input" placeholder="/demo/..." />
         </div>
 
         <div class="field">
@@ -74,6 +70,14 @@ function onSave(): void {
           <button v-if="selectedEndpointId" type="button" class="link-btn" @click="clearEndpoint">
             清除选择(手动构造)
           </button>
+        </div>
+
+        <div class="field row">
+          <label class="field-label">方法</label>
+          <select v-model="method" data-testid="method" class="method-select">
+            <option v-for="m in methods" :key="m" :value="m">{{ m }}</option>
+          </select>
+          <input v-model="url" data-testid="url" class="url-input" placeholder="/demo/..." />
         </div>
 
         <div class="field">

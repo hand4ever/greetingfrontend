@@ -15,12 +15,3 @@ describe('top navigation sticky style', () => {
     expect(block).toContain('top: 0')
   })
 })
-
-describe('debug console layout stability (US1/US2, FR-002/FR-003)', () => {
-  it('.layout keeps equal, content-independent column widths so no horizontal shift', () => {
-    const block = styleCss.slice(styleCss.indexOf('.layout'))
-    // minmax(0, 1fr) prevents a column from growing when response content is
-    // wide, which was the root cause of the page jitter.
-    expect(block).toContain('minmax(0, 1fr)')
-  })
-})

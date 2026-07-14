@@ -53,16 +53,11 @@ describe('CommonDebugView', () => {
     )
   })
 
-  it('places the send button at the left of the request action row (US2, FR-001/FR-004)', () => {
+  it('renders the send button at the top, above the endpoint list (US2)', () => {
     const wrapper = mount(CommonDebugView)
-    const actions = wrapper.find('[data-testid=request-actions]')
-    expect(actions.exists()).toBe(true)
-    expect(actions.find('[data-testid=send]').exists()).toBe(true)
-    expect(actions.find('[data-testid=method]').exists()).toBe(true)
-    // send is the left-most control inside the action row
-    const rowHtml = actions.html()
-    expect(rowHtml.indexOf('data-testid="send"')).toBeLessThan(
-      rowHtml.indexOf('data-testid="method"'),
+    const html = wrapper.html()
+    expect(html.indexOf('data-testid="send"')).toBeLessThan(
+      html.indexOf('data-testid="endpoint-common-version"'),
     )
   })
 })
