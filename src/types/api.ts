@@ -13,3 +13,40 @@ export interface ApiEnvelope<T> {
 export const ERR_CODE_OK = 0
 export const ERR_CODE_CUSTOM = 100001
 export const ERR_CODE_NETWORK = 100002
+
+// HTTP methods supported by the debug console.
+export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'DELETE'
+
+// A request to be executed by the generic executor (sendRequest).
+export interface RequestConfig {
+  method: HttpMethod
+  url: string
+  headers?: Record<string, string>
+  body?: string
+}
+
+// Category of failure surfaced in the result.
+export type ApiErrorType = 'network' | 'http' | 'business' | 'client'
+
+// Normalized error info, always rendered in the right panel.
+export interface ApiErrorInfo {
+  type: ApiErrorType
+  code?: number
+  message: string
+  traceId?: string
+  statusText?: string
+}
+
+// Normalized result returned by sendRequest, unifying success and all
+// failure modes so the UI can render them uniformly (Constitution: errors
+// must be surfaced, never silent).
+export interface ApiResult {
+  ok: boolean
+  status: number
+  statusText: string
+  headers: Record<string, string>
+  body: unknown
+  rawBody: string
+  durationMs: number
+  error: ApiErrorInfo | null
+}

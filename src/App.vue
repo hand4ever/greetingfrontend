@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import DemoView from '@/views/DemoView.vue'
+// DemoView is mounted via the router at /demo (FR-001 independent route).
 </script>
 
 <template>
   <main class="app">
-    <DemoView />
+    <router-view />
   </main>
 </template>

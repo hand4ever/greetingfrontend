@@ -37,8 +37,26 @@ Current endpoints (group `/demo`):
 | GET    | `/demo/user/phone`     | —                    | `User`                      |
 | GET    | `/demo/sha256`         | `?text=...`          | `Sha256Response { input, hash }` |
 
-To add a new endpoint: create its payload type in `src/types/demo.ts`, add a
-function in `src/services/demo.ts`, then consume it from a composable/view.
+To add a new endpoint: create its payload type in `src/types/demo.ts`, register
+it in `src/config/demoEndpoints.ts` (the preconfigured, editable list shown in
+the console), then call it via the generic `sendRequest` executor in
+`src/services/api.ts`.
+
+## Demo 接口联调控制台
+
+The app ships a standalone **Demo 联调** page at the `/demo` route
+(`src/views/DemoView.vue`), used to joint-debug the greeting backend's `/demo`
+endpoints. It is a Chinese-language, clean two-pane console:
+
+- **Left**: pick a preconfigured endpoint (or construct any request manually —
+  method / URL / headers / JSON body) and send.
+- **Right**: shows the response (status, duration, headers, body). On
+  network / HTTP / business errors the error is shown prominently on the right
+  while the left stays editable.
+- Requests can be saved to the browser (`localStorage`) and reloaded later.
+
+All request/response state lives in `src/composables/useDemoDebug.ts`; HTTP is
+issued only through `sendRequest` in `src/services/api.ts`.
 
 ## Getting started
 
@@ -72,14 +90,19 @@ VITE_API_BASE_URL=http://localhost:1323
 
 ```text
 src/
-├── services/         # API client + feature services (single HTTP entry point)
-│   ├── api.ts        # centralized axios client (base URL from env)
-│   └── greeting.ts   # greeting endpoint calls
+├── config/           # frontend-defined endpoint catalog (editable in UI)
+│   └── demoEndpoints.ts
+├── services/         # single HTTP entry point
+│   ├── api.ts        # centralized axios client + generic sendRequest executor
+│   └── storage.ts    # centralized localStorage helper (saved requests, prefs)
 ├── composables/      # reactive state used by views
-│   └── useGreeting.ts
-├── types/            # shared domain types
-├── views/            # page-level components
-└── main.ts           # app bootstrap
+│   └── useDemoDebug.ts
+├── router/           # minimal vue-router (/demo route)
+├── types/            # shared domain types (api.ts, demo.ts)
+├── views/            # page-level components (DemoView.vue)
+├── App.vue           # mounts <router-view/>
+└── main.ts           # app bootstrap (registers router)
 tests/
+├── setup.ts          # test env localStorage polyfill
 └── unit/             # Vitest unit & component tests
 ```
