@@ -43,6 +43,19 @@ describe('DemoView', () => {
     expect(endpointPos).toBeGreaterThan(sendPos)
   })
 
+  it('places the send button at the left of the request action row (US1, FR-001)', () => {
+    const wrapper = mount(DemoView)
+    const actions = wrapper.find('[data-testid=request-actions]')
+    expect(actions.exists()).toBe(true)
+    expect(actions.find('[data-testid=send]').exists()).toBe(true)
+    expect(actions.find('[data-testid=method]').exists()).toBe(true)
+    // send is the left-most control inside the action row
+    const rowHtml = actions.html()
+    expect(rowHtml.indexOf('data-testid="send"')).toBeLessThan(
+      rowHtml.indexOf('data-testid="method"'),
+    )
+  })
+
   it('keeps save/load request controls present and functional (US1)', () => {
     const wrapper = mount(DemoView)
     expect(wrapper.find('input.save-input').exists()).toBe(true)

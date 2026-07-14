@@ -71,7 +71,7 @@
 
 ### Tests for User Story 2
 
-- [ ] T011 [P] [US2] Component test: `App.vue` `.top-nav` contains 3 `router-link` with labels `Demo 联调`/`系统信息`/`Common 联调` and target `/common/debug` in `tests/App.spec.ts`
+- [ ] T011 [P] [US2] Component test: `App.vue` `.top-nav` contains 3 `router-link` with labels `系统信息`/`Demo 联调`/`Common 联调` and target `/common/debug` in `tests/App.spec.ts`
 - [ ] T012 [P] [US2] Router test: `/common/debug` resolves to `CommonDebugView` in `tests/router.spec.ts`
 - [ ] T013 [P] [US2] Component test: `CommonDebugView` title is `Common 联调`, endpoint list has 3 common presets, send `version` renders success response in `tests/CommonDebugView.spec.ts`
 - [ ] T014 [P] [US2] Component test: `CommonView` (`/common`) still renders 版本信息/更新日志/系统配置 unchanged in `tests/CommonView.spec.ts`

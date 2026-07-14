@@ -3,8 +3,8 @@ import { ref } from 'vue'
 import { useCommonDebug } from '@/composables/useCommonDebug'
 
 // Common 联调 console: mirrors DemoView but preloaded with the read-only
-// common endpoint presets via useCommonDebug. Sending lives at the top of the
-// request panel (same layout contract as DemoView).
+// common endpoint presets via useCommonDebug. The send button sits at the left
+// of the request action row, identical to DemoView (FR-004).
 const {
   endpoints,
   selectedEndpointId,
@@ -40,8 +40,8 @@ function onSave(): void {
     <div class="layout">
       <!-- 左:请求编辑区 -->
       <div class="panel left">
-        <!-- 发送按钮置顶:与 Demo 联调一致 -->
-        <div class="actions">
+        <!-- 请求操作行:发送按钮置于最左,与方法 / URL 同行(与 Demo 联调一致,FR-004) -->
+        <div class="field row request-actions" data-testid="request-actions">
           <button
             type="button"
             data-testid="send"
@@ -51,6 +51,10 @@ function onSave(): void {
           >
             {{ loading ? '发送中…' : '发送' }}
           </button>
+          <select v-model="method" data-testid="method" class="method-select">
+            <option v-for="m in methods" :key="m" :value="m">{{ m }}</option>
+          </select>
+          <input v-model="url" data-testid="url" class="url-input" placeholder="/common/..." />
         </div>
 
         <div class="field">
@@ -73,14 +77,6 @@ function onSave(): void {
           <button v-if="selectedEndpointId" type="button" class="link-btn" @click="clearEndpoint">
             清除选择(手动构造)
           </button>
-        </div>
-
-        <div class="field row">
-          <label class="field-label">方法</label>
-          <select v-model="method" data-testid="method" class="method-select">
-            <option v-for="m in methods" :key="m" :value="m">{{ m }}</option>
-          </select>
-          <input v-model="url" data-testid="url" class="url-input" placeholder="/common/..." />
         </div>
 
         <div class="field">

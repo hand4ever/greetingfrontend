@@ -105,7 +105,10 @@ body {
 
 .layout {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  /* minmax(0, 1fr) keeps both columns at 50% even when response content is
+     wide, so the response panel width never changes and the page does not
+     shift horizontally when a request completes (FR-002 / FR-003). */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 1.5rem;
   align-items: start;
 }
@@ -122,6 +125,9 @@ body {
   border-radius: 12px;
   padding: 1.25rem;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  /* Allow inner long content (response body) to shrink/wrap instead of
+     expanding the grid column (works with minmax(0, 1fr) above). */
+  min-width: 0;
 }
 
 .field {

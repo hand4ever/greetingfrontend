@@ -47,8 +47,8 @@ describe('App top navigation', () => {
 
     const links = wrapper.findAll('.nav-link')
     expect(links).toHaveLength(3)
-    expect(links[0].classes()).not.toContain('router-link-active')
-    expect(links[1].classes()).toContain('router-link-active')
+    expect(links[0].classes()).toContain('router-link-active')
+    expect(links[1].classes()).not.toContain('router-link-active')
     expect(links[2].classes()).not.toContain('router-link-active')
   })
 })
