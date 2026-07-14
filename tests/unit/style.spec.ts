@@ -30,4 +30,9 @@ describe('app shell layout', () => {
     expect(block).toContain('minmax(0, 1fr)')
     expect(block).not.toContain('grid-template-columns: 1fr 1fr')
   })
+
+  it(':root reserves a scrollbar gutter so the layout width never shifts when the page scrollbar toggles (FR-006)', () => {
+    const block = styleCss.slice(styleCss.indexOf(':root'))
+    expect(block).toContain('scrollbar-gutter: stable')
+  })
 })

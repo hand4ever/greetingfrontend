@@ -1,6 +1,12 @@
 :root {
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color-scheme: light dark;
+  /* Reserve the scrollbar gutter so the layout width never shifts when the
+     page-level vertical scrollbar appears/disappears (e.g. the response
+     panel grows taller after a request). Without this, systems where
+     scrollbars occupy layout space would narrow the content area on send,
+     making the right panel width differ before/after. */
+  scrollbar-gutter: stable;
 }
 
 body {
