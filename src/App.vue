@@ -9,6 +9,7 @@
     <nav class="top-nav">
       <router-link class="nav-link" to="/demo">Demo 联调</router-link>
       <router-link class="nav-link" to="/common">系统信息</router-link>
+      <router-link class="nav-link" to="/common/debug">Common 联调</router-link>
     </nav>
     <router-view />
   </main>

@@ -37,6 +37,19 @@ function onSave(): void {
     <div class="layout">
       <!-- 左:请求编辑区 -->
       <div class="panel left">
+        <!-- 发送按钮置顶:位于接口列表 / 输入字段之上(对应 FR-001) -->
+        <div class="actions">
+          <button
+            type="button"
+            data-testid="send"
+            class="primary-btn"
+            :disabled="loading"
+            @click="send"
+          >
+            {{ loading ? '发送中…' : '发送' }}
+          </button>
+        </div>
+
         <div class="field">
           <label class="field-label">接口列表</label>
           <ul class="endpoint-list">
@@ -75,18 +88,6 @@ function onSave(): void {
         <div class="field">
           <label class="field-label">请求体(JSON)</label>
           <textarea v-model="bodyText" data-testid="body" class="code-area" rows="6" />
-        </div>
-
-        <div class="actions">
-          <button
-            type="button"
-            data-testid="send"
-            class="primary-btn"
-            :disabled="loading"
-            @click="send"
-          >
-            {{ loading ? '发送中…' : '发送' }}
-          </button>
         </div>
 
         <div class="field save-row">

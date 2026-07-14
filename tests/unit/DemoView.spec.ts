@@ -34,6 +34,21 @@ describe('DemoView', () => {
     ;(sendRequest as unknown as ReturnType<typeof vi.fn>).mockResolvedValue(okResult())
   })
 
+  it('renders the send button at the top of the request panel, above the endpoint list (US1)', () => {
+    const wrapper = mount(DemoView)
+    const html = wrapper.html()
+    const sendPos = html.indexOf('data-testid="send"')
+    const endpointPos = html.indexOf('data-testid="endpoint-demo-search"')
+    expect(sendPos).toBeGreaterThanOrEqual(0)
+    expect(endpointPos).toBeGreaterThan(sendPos)
+  })
+
+  it('keeps save/load request controls present and functional (US1)', () => {
+    const wrapper = mount(DemoView)
+    expect(wrapper.find('input.save-input').exists()).toBe(true)
+    expect(wrapper.find('button.secondary-btn').text()).toContain('保存')
+  })
+
   it('renders Chinese title and left/right panels', () => {
     const wrapper = mount(DemoView)
     expect(wrapper.find('[data-testid=title]').text()).toContain('Demo 接口联调')

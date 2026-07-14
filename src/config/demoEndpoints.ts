@@ -1,18 +1,4 @@
-import type { HttpMethod } from '@/types/api'
-
-// A preconfigured demo endpoint shown in the console's endpoint list.
-// The list is frontend-defined and editable in the UI (clarify Q1 = A);
-// it does not rely on backend discovery.
-export interface EndpointDef {
-  id: string
-  name: string
-  method: HttpMethod
-  path: string
-  description: string
-  defaultParams?: Record<string, string | string[]>
-  defaultBody?: unknown
-  defaultHeaders?: Record<string, string>
-}
+import type { EndpointDef } from '@/types/api'
 
 // Default demo endpoints exposed by the greeting backend.
 // Path params use `:name` placeholders (e.g. /demo/err/debug/:str).

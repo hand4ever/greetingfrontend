@@ -50,3 +50,17 @@ export interface ApiResult {
   durationMs: number
   error: ApiErrorInfo | null
 }
+
+// A preconfigured endpoint shown in a debug console's endpoint list.
+// The list is frontend-defined and editable in the UI; it does not rely on
+// backend discovery. Shared by all console instances (demo, common, ...).
+export interface EndpointDef {
+  id: string
+  name: string
+  method: HttpMethod
+  path: string
+  description: string
+  defaultParams?: Record<string, string | string[]>
+  defaultBody?: unknown
+  defaultHeaders?: Record<string, string>
+}

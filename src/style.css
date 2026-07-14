@@ -357,6 +357,14 @@ body {
   display: flex;
   gap: 0.5rem;
   margin-bottom: 1.5rem;
+  /* Pin to the top so it stays put across page switches and scrolling
+     (FR-005 / FR-006): only the active-link highlight changes, never the
+     nav row's position or height. */
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #f6f7f9;
+  padding-bottom: 0.25rem;
 }
 
 .nav-link {

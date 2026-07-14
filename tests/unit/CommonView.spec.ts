@@ -62,6 +62,13 @@ describe('CommonView', () => {
     expect(wrapper.find('[data-testid=title]').text()).toContain('系统信息')
   })
 
+  it('does not become the Common 联调 console (US2 regression guard)', async () => {
+    const wrapper = mount(CommonView)
+    await flushPromises()
+    expect(wrapper.text()).not.toContain('Common 联调')
+    expect(wrapper.find('[data-testid=send]').exists()).toBe(false)
+  })
+
   // --- User Story 2: changelog ---
   it('renders changelog entries (US2)', async () => {
     const wrapper = mount(CommonView)
