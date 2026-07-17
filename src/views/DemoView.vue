@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 import { useDemoDebug } from '@/composables/useDemoDebug'
 
 const {
@@ -24,6 +24,14 @@ const {
   loadSaved,
   removeSaved,
 } = useDemoDebug()
+
+// Default to the frontend-only welcome endpoint when entering the demo module
+// (clarification A: no backend request, just a greeting).
+onMounted(() => {
+  if (!selectedEndpointId.value) {
+    selectEndpoint('welcome')
+  }
+})
 
 const saveName = ref('')
 const methods: Array<typeof method.value> = ['GET', 'POST', 'PUT', 'DELETE']

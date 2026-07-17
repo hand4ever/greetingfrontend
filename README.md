@@ -90,19 +90,34 @@ VITE_API_BASE_URL=http://localhost:1323
 
 ```text
 src/
-├── config/           # frontend-defined endpoint catalog (editable in UI)
-│   └── demoEndpoints.ts
+├── config/           # frontend-defined module + endpoint catalog
+│   ├── modules.ts        # central module registry (drives sidebar + router)
+│   ├── demoEndpoints.ts  # demo endpoint catalog (incl. frontend-only welcome)
+│   └── commonEndpoints.ts
 ├── services/         # single HTTP entry point
 │   ├── api.ts        # centralized axios client + generic sendRequest executor
 │   └── storage.ts    # centralized localStorage helper (saved requests, prefs)
 ├── composables/      # reactive state used by views
-│   └── useDemoDebug.ts
-├── router/           # minimal vue-router (/demo route)
+│   ├── useApiDebug.ts    # generic debug controller (welcome-aware)
+│   ├── useDemoDebug.ts
+│   └── useCommonDebug.ts
+├── components/       # thin shell components
+│   ├── AdminSidebar.vue  # sidebar rendered from the module registry
+│   └── AdminTopbar.vue   # platform title + current module name
+├── router/           # routes generated from the module registry
 ├── types/            # shared domain types (api.ts, demo.ts)
-├── views/            # page-level components (DemoView.vue)
-├── App.vue           # mounts <router-view/>
+├── views/            # page-level components (DemoView, CommonDebugView)
+├── App.vue           # admin shell: sidebar + topbar + <router-view/>
 └── main.ts           # app bootstrap (registers router)
 tests/
 ├── setup.ts          # test env localStorage polyfill
-└── unit/             # Vitest unit & component tests
+├── component/        # Vitest component tests (shell + consoles)
+└── unit/             # Vitest unit tests (router, services, style)
+
+### Extending with a new module
+
+Append one `ModuleDef` entry to `src/config/modules.ts` (id / name / icon /
+path / lazy `component` / optional `defaultEndpointId`). The sidebar and the
+Vue Router routes are generated from this single registry — no shell or layout
+code needs to change (FR-008, clarification A).
 ```

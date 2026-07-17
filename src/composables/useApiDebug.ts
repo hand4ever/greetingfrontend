@@ -86,6 +86,20 @@ export function useApiDebug(endpoints: EndpointDef[]) {
       ...(endpoint.defaultHeaders ?? {}),
     })
     clientError.value = null
+    // Frontend-only welcome endpoint: render the greeting without an HTTP call.
+    if (endpoint.kind === 'welcome') {
+      result.value = {
+        ok: true,
+        status: 200,
+        statusText: 'OK',
+        headers: {},
+        body: null,
+        rawBody: endpoint.welcomeMessage ?? '',
+        durationMs: 0,
+        error: null,
+      }
+      return
+    }
     result.value = null
   }
 
@@ -115,8 +129,10 @@ export function useApiDebug(endpoints: EndpointDef[]) {
 
   // Query the backend for its full endpoint list, then merge any endpoint that
   // is not already present in the preset list into the console's endpoint list
-  // and flag it as "new" so the UI can highlight it. Failures are captured in
-  // `scanError` and never break the existing debug capabilities.
+  // and flag it as "new" so the UI can highlight it. Frontend-only welcome
+  // endpoints are excluded from the new-endpoint comparison (clarification A).
+  // Failures are captured in `scanError` and never break the existing debug
+  // capabilities.
   async function scan(): Promise<void> {
     scanning.value = true
     scanError.value = null
@@ -126,7 +142,11 @@ export function useApiDebug(endpoints: EndpointDef[]) {
       const scanned = backend
         .filter((e) => e.method && e.path)
         .map((e) => toEndpointDef(e))
-      const presetKeys = new Set(presetEndpoints.map((e) => `${e.method} ${e.path}`))
+      const presetKeys = new Set(
+        presetEndpoints
+          .filter((e) => e.kind !== 'welcome')
+          .map((e) => `${e.method} ${e.path}`),
+      )
       const merged: EndpointDef[] = [...presetEndpoints]
       const newIds = new Set<string>()
       for (const ep of scanned) {

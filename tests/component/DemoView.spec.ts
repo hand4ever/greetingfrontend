@@ -29,13 +29,37 @@ function okResult(): ApiResult {
   }
 }
 
-describe('DemoView', () => {
+describe('DemoView (US1/US2)', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     ;(sendRequest as unknown as ReturnType<typeof vi.fn>).mockResolvedValue(okResult())
   })
 
-  it('renders the send button at the top of the request panel, above the endpoint list (US1)', () => {
+  // On entering the demo module, the frontend-only welcome endpoint is selected
+  // and rendered without issuing an HTTP request (clarification A).
+  it('shows the welcome greeting by default without an HTTP request (T017/US2)', async () => {
+    const wrapper = mount(DemoView)
+    await flushPromises()
+    expect(wrapper.find('[data-testid=response]').text()).toContain('欢迎')
+    expect(sendRequest).not.toHaveBeenCalled()
+  })
+
+  // A normal debug loop still works: select an endpoint, send, see the response.
+  it('selects an endpoint and sends, showing the response (T018/US2)', async () => {
+    const wrapper = mount(DemoView)
+    await flushPromises()
+    await wrapper.find('[data-testid=endpoint-demo-search]').trigger('click')
+    await flushPromises()
+    await wrapper.find('[data-testid=send]').trigger('click')
+    await flushPromises()
+    expect(sendRequest).toHaveBeenCalledWith(
+      expect.objectContaining({ method: 'GET', url: '/demo/search?tag=go&tag=web&tag=api' }),
+    )
+    expect(wrapper.find('[data-testid=status-bar]').text()).toContain('成功')
+  })
+
+  // --- Regression coverage carried over from the pre-shell console tests ---
+  it('renders the send button above the endpoint list (US1)', () => {
     const wrapper = mount(DemoView)
     const html = wrapper.html()
     const sendPos = html.indexOf('data-testid="send"')
@@ -97,7 +121,6 @@ describe('DemoView', () => {
     expect(errorRegion.exists()).toBe(true)
     expect(errorRegion.text()).toContain('business')
     expect(errorRegion.text()).toContain('100001')
-    // left remains editable
     expect((wrapper.find('[data-testid=url]').element as HTMLInputElement).value).toContain(
       '/demo/search',
     )
@@ -154,7 +177,6 @@ describe('DemoView', () => {
     const newBtn = wrapper.find('[data-testid=endpoint-scan-GET-demo-brandnew]')
     expect(newBtn.exists()).toBe(true)
     expect(newBtn.find('.new-badge').exists()).toBe(true)
-    // preset endpoint stays present and is not flagged as new
     expect(wrapper.find('[data-testid=endpoint-demo-search]').exists()).toBe(true)
     expect(wrapper.find('[data-testid=endpoint-demo-search] .new-badge').exists()).toBe(false)
   })
@@ -183,7 +205,6 @@ describe('DemoView', () => {
     const error = wrapper.find('[data-testid=scan-error]')
     expect(error.exists()).toBe(true)
     expect(error.text()).toContain('扫描失败')
-    // preset endpoints remain selectable
     expect(wrapper.find('[data-testid=endpoint-demo-search]').exists()).toBe(true)
   })
 })

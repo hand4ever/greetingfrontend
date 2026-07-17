@@ -17,6 +17,10 @@ export const ERR_CODE_NETWORK = 100002
 // HTTP methods supported by the debug console.
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'DELETE'
 
+// Category of a debug endpoint. 'api' (default) issues an HTTP request;
+// 'welcome' is a frontend-only greeting rendered without a backend call.
+export type EndpointKind = 'api' | 'welcome'
+
 // A request to be executed by the generic executor (sendRequest).
 export interface RequestConfig {
   method: HttpMethod
@@ -73,4 +77,9 @@ export interface EndpointDef {
   defaultParams?: Record<string, string | string[]>
   defaultBody?: unknown
   defaultHeaders?: Record<string, string>
+  // Endpoint category: 'api' (default) issues an HTTP request; 'welcome' is a
+  // frontend-only greeting shown without a backend call.
+  kind?: EndpointKind
+  // Welcome text rendered when kind === 'welcome' (frontend-only, no request).
+  welcomeMessage?: string
 }

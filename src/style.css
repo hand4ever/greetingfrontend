@@ -436,6 +436,8 @@ body {
 }
 
 .nav-link {
+  display: flex;
+  align-items: center;
   padding: 0.5rem 1rem;
   border-radius: 8px;
   text-decoration: none;
@@ -543,4 +545,44 @@ body {
 .empty {
   margin: 0;
   color: #94a3b8;
+}
+
+/* ---- Admin shell: topbar + main column (sb-admin-2 light style) ---- */
+.main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1.25rem;
+  margin-bottom: 1.5rem;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.platform-title {
+  font-weight: 700;
+  color: #0f172a;
+  font-size: 1.05rem;
+}
+
+.module-title {
+  color: #475569;
+  font-weight: 600;
+}
+
+/* Inline module icon inside the sidebar links */
+.nav-icon {
+  width: 18px;
+  height: 18px;
+  margin-right: 0.55rem;
+  flex: 0 0 auto;
+  color: currentColor;
 }

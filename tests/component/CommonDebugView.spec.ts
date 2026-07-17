@@ -28,10 +28,24 @@ function okResult(): ApiResult {
   }
 }
 
-describe('CommonDebugView', () => {
+describe('CommonDebugView (US2/US3)', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     ;(sendRequest as unknown as ReturnType<typeof vi.fn>).mockResolvedValue(okResult())
+  })
+
+  // T021: a full debug loop inside the common module (select -> send -> response).
+  it('opens common, selects an endpoint and shows the response (T021/US3)', async () => {
+    const wrapper = mount(CommonDebugView)
+    expect(wrapper.find('[data-testid=title]').text()).toContain('Common 联调')
+    await wrapper.find('[data-testid=endpoint-common-version]').trigger('click')
+    await flushPromises()
+    await wrapper.find('[data-testid=send]').trigger('click')
+    await flushPromises()
+    expect(wrapper.find('[data-testid=status-bar]').text()).toContain('成功')
+    expect(sendRequest).toHaveBeenCalledWith(
+      expect.objectContaining({ method: 'GET', url: '/common/version' }),
+    )
   })
 
   it('shows Chinese title and the 3 common endpoint presets (US2)', () => {
@@ -73,7 +87,6 @@ describe('CommonDebugView', () => {
     const newBtn = wrapper.find('[data-testid=endpoint-scan-GET-common-fresh]')
     expect(newBtn.exists()).toBe(true)
     expect(newBtn.find('.new-badge').exists()).toBe(true)
-    // preset endpoint remains and is not flagged as new
     expect(wrapper.find('[data-testid=endpoint-common-version]').exists()).toBe(true)
     expect(wrapper.find('[data-testid=endpoint-common-version] .new-badge').exists()).toBe(false)
   })
