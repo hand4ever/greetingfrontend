@@ -10,13 +10,14 @@ Phase 0 输出。所有 `NEEDS CLARIFICATION` 均已通过规格澄清与代码�
   - 路由即配置(由 Vue Router `routes` 反推侧边栏):需额外 meta 才能拿到中文名/图标,且路由数组本身仍是"另一处配置",并未减少配置点。
   - 独立 `modules.config.ts` + 动态懒加载:本质与集中式注册表相同,但增加动态注册复杂度,一期无必要。
 
-## R2. 视觉风格:手写 sb-admin-2 风格 CSS vs 引入 Bootstrap + sb-admin-2
+## R2. 视觉风格:完全参照官方 sb-admin-2 模板 vs 手写仿制
 
-- **Decision**: **手写轻量 sb-admin-2 风格 CSS**(浅色侧边栏、顶部栏、卡片化内容、合理留白),**不引入** Bootstrap / jQuery。
-- **Rationale**: sb-admin-2 官方依赖 Bootstrap 5 + 少量 jQuery,会显著增大包体并引入与 Vue 响应式冲突的命令式 DOM 操作;本特性只需其"观感"而非组件库。手写 CSS 保持包体最小、样式完全可控,符合 YAGNI 与宪法 Principle VI。
+- **Decision (已更新,见 Clarifications Session 2026-07-17 模板样式复核)**: **完全参照官方 sb-admin-2 预览页**(https://startbootstrap.com/previews/sb-admin-2)——**引入官方模板资源**:Bootstrap 5 + `sb-admin-2.css` + 其 HTML/类名结构,视觉与官方预览页一致;侧边栏折叠、顶部栏搜索、用户下拉等交互**用 Vue 自行实现,不引入 jQuery**(规避与 Vue 响应式冲突)。
+- **Rationale**: 用户明确要求"完全参照官方模板",手写灵感式 CSS 与官方观感存在差距,验收会出现"不像模板"的偏差。采用官方 CSS 资源是最直接对齐诉求的方式;jQuery 与 Vue 响应式冲突,故仅引入 CSS 与 Bootstrap 5 JS(组件交互按需,不引 jQuery)。包体增大属模板预期代价。
 - **Alternatives considered**:
-  - 引入 Bootstrap 5 + sb-admin-2 的 CSS/JS:开箱即得完整主题,但带来 jQuery 与包体负担,且与现有 `style.css` 自定义体系重复。
-  - 引入 UI 组件库(Element Plus 等):超出一期"简洁外壳"需求,违反 YAGNI。
+  - 手写轻量 CSS 仿制(原决策):包体最小,但无法满足"完全参照模板"诉求,已被推翻。
+  - 引入 UI 组件库(Element Plus 等):超出一期"简洁外壳"需求,且偏离 sb-admin-2 原生观感,违反诉求。
+- **注意**: 原 `plan.md` 中"不引入 Bootstrap/jQuery""手写 sb-admin-2 风格 CSS"等表述已过时,plan/implement 阶段须以本决策与 spec FR-001/FR-007/SC-003 为准重写。
 
 ## R3. 默认欢迎页:独立欢迎页 vs demo 内 welcome 接口
 

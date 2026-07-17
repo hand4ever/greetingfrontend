@@ -40,4 +40,20 @@ describe('AdminSidebar (US1/US4)', () => {
     expect(texts).toContain('Demo 联调')
     expect(texts).toContain('Common 联调')
   })
+
+  // Vue-driven collapse (replaces sb-admin-2.js jQuery toggle): clicking
+  // #sidebarToggle flips the official `.sidebar.toggled` class, no jQuery.
+  it('toggles the official .toggled class when #sidebarToggle is clicked (T006/US1)', async () => {
+    const router = makeRouter('/demo')
+    await router.isReady()
+    const wrapper = mount(AdminSidebar, { global: { plugins: [router] } })
+    await flushPromises()
+    const sidebar = wrapper.find('[data-testid=side-nav]')
+    expect(sidebar.classes()).not.toContain('toggled')
+    await wrapper.find('#sidebarToggle').trigger('click')
+    expect(sidebar.classes()).toContain('toggled')
+    // Toggle back to restore the shared module-level state for other tests.
+    await wrapper.find('#sidebarToggle').trigger('click')
+    expect(sidebar.classes()).not.toContain('toggled')
+  })
 })
