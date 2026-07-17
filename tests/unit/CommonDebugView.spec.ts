@@ -5,6 +5,7 @@ import type { ApiResult } from '@/types/api'
 
 vi.mock('@/services/api', () => ({
   sendRequest: vi.fn(),
+  scanBackendApis: vi.fn(),
 }))
 vi.mock('@/services/storage', () => ({
   getSavedRequests: vi.fn(() => []),
@@ -12,7 +13,7 @@ vi.mock('@/services/storage', () => ({
   deleteSavedRequest: vi.fn(),
 }))
 
-import { sendRequest } from '@/services/api'
+import { sendRequest, scanBackendApis } from '@/services/api'
 
 function okResult(): ApiResult {
   return {
@@ -59,5 +60,34 @@ describe('CommonDebugView', () => {
     expect(html.indexOf('data-testid="send"')).toBeLessThan(
       html.indexOf('data-testid="endpoint-common-version"'),
     )
+  })
+
+  it('scans the backend and marks new endpoints with a 新 badge (US1)', async () => {
+    ;(scanBackendApis as unknown as ReturnType<typeof vi.fn>).mockResolvedValue([
+      { method: 'GET', path: '/common/version', description: '系统版本' },
+      { method: 'GET', path: '/common/fresh', description: '新增接口' },
+    ])
+    const wrapper = mount(CommonDebugView)
+    await wrapper.find('[data-testid=scan]').trigger('click')
+    await flushPromises()
+    const newBtn = wrapper.find('[data-testid=endpoint-scan-GET-common-fresh]')
+    expect(newBtn.exists()).toBe(true)
+    expect(newBtn.find('.new-badge').exists()).toBe(true)
+    // preset endpoint remains and is not flagged as new
+    expect(wrapper.find('[data-testid=endpoint-common-version]').exists()).toBe(true)
+    expect(wrapper.find('[data-testid=endpoint-common-version] .new-badge').exists()).toBe(false)
+  })
+
+  it('shows a Chinese error and keeps presets usable when scanning fails (US3)', async () => {
+    ;(scanBackendApis as unknown as ReturnType<typeof vi.fn>).mockRejectedValue(
+      new Error('ECONNREFUSED'),
+    )
+    const wrapper = mount(CommonDebugView)
+    await wrapper.find('[data-testid=scan]').trigger('click')
+    await flushPromises()
+    const error = wrapper.find('[data-testid=scan-error]')
+    expect(error.exists()).toBe(true)
+    expect(error.text()).toContain('扫描失败')
+    expect(wrapper.find('[data-testid=endpoint-common-version]').exists()).toBe(true)
   })
 })

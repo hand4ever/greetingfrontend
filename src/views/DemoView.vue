@@ -13,8 +13,12 @@ const {
   loading,
   clientError,
   savedRequests,
+  scanning,
+  scanError,
+  newEndpointIds,
   selectEndpoint,
   clearEndpoint,
+  scan,
   send,
   saveCurrent,
   loadSaved,
@@ -48,7 +52,18 @@ function onSave(): void {
           >
             {{ loading ? '发送中…' : '发送' }}
           </button>
+          <button
+            type="button"
+            data-testid="scan"
+            class="secondary-btn"
+            :disabled="scanning"
+            @click="scan"
+          >
+            {{ scanning ? '扫描中…' : '扫描接口' }}
+          </button>
         </div>
+
+        <p v-if="scanError" class="scan-error" data-testid="scan-error">{{ scanError }}</p>
 
         <div class="field">
           <label class="field-label">接口列表</label>
@@ -58,10 +73,13 @@ function onSave(): void {
                 type="button"
                 :data-testid="`endpoint-${ep.id}`"
                 class="endpoint-btn"
-                :class="{ active: selectedEndpointId === ep.id }"
+                :class="{ active: selectedEndpointId === ep.id, new: newEndpointIds.has(ep.id) }"
                 @click="selectEndpoint(ep.id)"
               >
-                <span class="endpoint-name">{{ ep.name }}</span>
+                <span class="endpoint-name">
+                  {{ ep.name }}
+                  <span v-if="newEndpointIds.has(ep.id)" class="new-badge">新</span>
+                </span>
                 <span class="endpoint-meta">{{ ep.method }} {{ ep.path }}</span>
                 <span class="endpoint-desc">{{ ep.description }}</span>
               </button>

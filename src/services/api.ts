@@ -1,5 +1,5 @@
 import axios, { type AxiosError } from 'axios'
-import type { ApiEnvelope, ApiResult, RequestConfig } from '@/types/api'
+import type { ApiEnvelope, ApiResult, RequestConfig, BackendEndpoint } from '@/types/api'
 
 // Centralized API client (Constitution Principle II).
 // Base URL defaults to the backend on port 1323 and is overridable via env.
@@ -34,6 +34,15 @@ apiClient.interceptors.response.use(
 // Extract the `data` payload from a successful envelope response.
 export function unwrap<T>(response: { data: ApiEnvelope<T> }): T {
   return response.data.data
+}
+
+// Scan the backend for all available API endpoints. Returns the raw list of
+// backend-exposed endpoints (method + path); the response interceptor rejects
+// on a non-zero envelope `code`, so a business error surfaces as a rejected
+// promise to the caller (Constitution: surface errors, never silent).
+export async function scanBackendApis(): Promise<BackendEndpoint[]> {
+  const res = await apiClient.get<ApiEnvelope<BackendEndpoint[]>>('/common/apis')
+  return unwrap(res)
 }
 
 // Error type for business-level failures reported via the envelope `code`.

@@ -6,6 +6,7 @@ import type { ApiResult } from '@/types/api'
 // Use the real composable; isolate the two external boundaries.
 vi.mock('@/services/api', () => ({
   sendRequest: vi.fn(),
+  scanBackendApis: vi.fn(),
 }))
 vi.mock('@/services/storage', () => ({
   getSavedRequests: vi.fn(() => []),
@@ -13,7 +14,7 @@ vi.mock('@/services/storage', () => ({
   deleteSavedRequest: vi.fn(),
 }))
 
-import { sendRequest } from '@/services/api'
+import { sendRequest, scanBackendApis } from '@/services/api'
 
 function okResult(): ApiResult {
   return {
@@ -46,7 +47,7 @@ describe('DemoView', () => {
   it('keeps save/load request controls present and functional (US1)', () => {
     const wrapper = mount(DemoView)
     expect(wrapper.find('input.save-input').exists()).toBe(true)
-    expect(wrapper.find('button.secondary-btn').text()).toContain('保存')
+    expect(wrapper.find('.save-row .secondary-btn').text()).toContain('保存')
   })
 
   it('renders Chinese title and left/right panels', () => {
@@ -140,5 +141,49 @@ describe('DemoView', () => {
     expect(sendRequest).toHaveBeenCalledWith(
       expect.objectContaining({ method: 'POST', url: '/demo/manual' }),
     )
+  })
+
+  it('scans the backend and marks new endpoints with a 新 badge (US1)', async () => {
+    ;(scanBackendApis as unknown as ReturnType<typeof vi.fn>).mockResolvedValue([
+      { method: 'GET', path: '/demo/search', description: '标签搜索' },
+      { method: 'GET', path: '/demo/brandnew', description: '新增接口' },
+    ])
+    const wrapper = mount(DemoView)
+    await wrapper.find('[data-testid=scan]').trigger('click')
+    await flushPromises()
+    const newBtn = wrapper.find('[data-testid=endpoint-scan-GET-demo-brandnew]')
+    expect(newBtn.exists()).toBe(true)
+    expect(newBtn.find('.new-badge').exists()).toBe(true)
+    // preset endpoint stays present and is not flagged as new
+    expect(wrapper.find('[data-testid=endpoint-demo-search]').exists()).toBe(true)
+    expect(wrapper.find('[data-testid=endpoint-demo-search] .new-badge').exists()).toBe(false)
+  })
+
+  it('fills the editor when a scanned new endpoint is selected (US2)', async () => {
+    ;(scanBackendApis as unknown as ReturnType<typeof vi.fn>).mockResolvedValue([
+      { method: 'GET', path: '/demo/brandnew', description: '新增接口' },
+    ])
+    const wrapper = mount(DemoView)
+    await wrapper.find('[data-testid=scan]').trigger('click')
+    await flushPromises()
+    await wrapper.find('[data-testid=endpoint-scan-GET-demo-brandnew]').trigger('click')
+    await flushPromises()
+    expect((wrapper.find('[data-testid=url]').element as HTMLInputElement).value).toBe(
+      '/demo/brandnew',
+    )
+  })
+
+  it('shows a Chinese error and keeps presets usable when scanning fails (US3)', async () => {
+    ;(scanBackendApis as unknown as ReturnType<typeof vi.fn>).mockRejectedValue(
+      new Error('ECONNREFUSED'),
+    )
+    const wrapper = mount(DemoView)
+    await wrapper.find('[data-testid=scan]').trigger('click')
+    await flushPromises()
+    const error = wrapper.find('[data-testid=scan-error]')
+    expect(error.exists()).toBe(true)
+    expect(error.text()).toContain('扫描失败')
+    // preset endpoints remain selectable
+    expect(wrapper.find('[data-testid=endpoint-demo-search]').exists()).toBe(true)
   })
 })

@@ -241,6 +241,8 @@ body {
 
 .actions {
   margin-bottom: 1rem;
+  display: flex;
+  gap: 0.5rem;
 }
 
 .primary-btn {
@@ -313,6 +315,34 @@ body {
 
 .link-btn.danger {
   color: #dc2626;
+}
+
+/* ---- 后端扫描:新增接口标记与扫描错误提示 ---- */
+.endpoint-btn.new {
+  background: #f0fdf4;
+  border-color: #86efac;
+}
+
+.new-badge {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.05rem 0.42rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #fff;
+  background: #16a34a;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+
+.scan-error {
+  margin: 0 0 1rem;
+  padding: 0.6rem 0.85rem;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  color: #b91c1c;
+  font-size: 0.9rem;
 }
 
 .status-bar {

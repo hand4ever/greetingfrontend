@@ -1,0 +1,47 @@
+# Greeting 后端接口清单（REST Client / IntelliJ HTTP Client 格式）
+#
+# 本文件是前端「扫描接口」功能的来源：列出后端暴露的全部接口。
+# 前端在构建期以 `import raw from '@/assets/api.http?raw'` 的方式导入并解析，
+# 无需后端提供任何扫描端点。预置列表（demoEndpoints / commonEndpoints）是其中
+# 的子集；本文件中存在但预置列表没有的接口，会被标记为「新」。
+#
+# 解析规则：以 `### 名称` 分隔每个请求；请求行 `METHOD URL` 提取方法与路径；
+# 路径中的基址（如 http://localhost:1323）或变量（如 {{baseUrl}}）会被剥离。
+
+### 标签搜索
+GET http://localhost:1323/demo/search?tag=go&tag=web
+
+### 错误调试回显
+GET http://localhost:1323/demo/err/debug/:str
+
+### 用户查询
+GET http://localhost:1323/demo/user/phone
+
+### SHA256 计算
+GET http://localhost:1323/demo/sha256?text=greeting
+
+### 创建用户
+POST http://localhost:1323/demo/user
+Content-Type: application/json
+
+{
+  "name": "tester",
+  "phone": "13800000000"
+}
+
+### 系统版本
+GET http://localhost:1323/common/version
+
+### 更新日志
+GET http://localhost:1323/common/changelog
+
+### 系统配置
+GET http://localhost:1323/common/setting
+
+### 提交反馈
+POST http://localhost:1323/common/feedback
+Content-Type: application/json
+
+{
+  "content": "很好用"
+}

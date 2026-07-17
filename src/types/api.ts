@@ -51,6 +51,16 @@ export interface ApiResult {
   error: ApiErrorInfo | null
 }
 
+// A backend endpoint discovered by parsing the local `api.http` file
+// (REST Client / IntelliJ HTTP format). Compared against a console's preset
+// EndpointDef list to surface new APIs.
+export interface BackendEndpoint {
+  method: HttpMethod
+  path: string
+  description?: string
+  name?: string
+}
+
 // A preconfigured endpoint shown in a debug console's endpoint list.
 // The list is frontend-defined and editable in the UI; it does not rely on
 // backend discovery. Shared by all console instances (demo, common, ...).
