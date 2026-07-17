@@ -91,7 +91,7 @@
 
 - [x] T010 按照 `specs/008-qa-api-url-config/quickstart.md` 依次执行场景 1、2、3，确认全部验收项通过
 - [x] T011 执行 `npm run type-check && npm run lint` 确认无类型错误和 lint 警告
-- [ ] T012 提交变更：`git add Makefile specs/008-qa-api-url-config/`，commit message 为英文
+- [x] T012 提交变更：`git add Makefile specs/008-qa-api-url-config/`，commit message 为英文
 
 ---
 
