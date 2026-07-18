@@ -12,7 +12,7 @@ vi.mock('axios', () => ({
   AxiosError: class {},
 }))
 
-import { sendRequest, scanBackendApis } from '@/services/api'
+import { sendRequest } from '@/services/api'
 
 describe('sendRequest executor', () => {
   beforeEach(() => {
@@ -68,35 +68,5 @@ describe('sendRequest executor', () => {
     expect(res.ok).toBe(false)
     expect(res.error?.type).toBe('network')
     expect(res.status).toBe(0)
-  })
-})
-
-describe('scanBackendApis', () => {
-  beforeEach(() => {
-    vi.clearAllMocks()
-  })
-
-  it('unwraps the endpoint list from the scan API envelope', async () => {
-    mockClient.get.mockResolvedValue({
-      data: {
-        code: 0,
-        message: 'ok',
-        data: [
-          { method: 'GET', path: '/demo/search', description: '标签搜索' },
-          { method: 'POST', path: '/demo/new', description: '新增接口' },
-        ],
-        trace_id: 't',
-        cost: '1ms',
-      },
-    })
-    const list = await scanBackendApis()
-    expect(list).toHaveLength(2)
-    expect(list[0].path).toBe('/demo/search')
-    expect(list[1].method).toBe('POST')
-  })
-
-  it('propagates errors from the scan API (network/unreachable)', async () => {
-    mockClient.get.mockRejectedValue(new Error('ECONNREFUSED'))
-    await expect(scanBackendApis()).rejects.toThrow()
   })
 })

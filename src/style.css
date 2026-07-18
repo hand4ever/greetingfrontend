@@ -480,3 +480,130 @@
   margin: 0;
   color: #94a3b8;
 }
+
+/* ---- Sidebar submenu styles ---- */
+
+/* Submenu arrow aligned to the right of the top-level nav link. */
+.submenu-arrow {
+  margin-left: auto;
+  font-size: 0.75rem;
+  opacity: 0.6;
+  transition: transform 0.3s ease;
+}
+
+/* Collapsible submenu container with smooth height transition. */
+.submenu-collapse {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.submenu-collapse.show {
+  max-height: 500px;
+}
+
+/* Submenu item links styled to indent and highlight. */
+.submenu-list {
+  display: flex;
+  flex-direction: column;
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.submenu-link {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 1rem 0.5rem 2.5rem;
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  font-size: 0.875rem;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.submenu-link:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  text-decoration: none;
+}
+
+.submenu-link.active {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Sidebar top-level nav-link hover enhancement (US6). */
+.sidebar .nav-item > .nav-link:hover {
+  background: rgba(255, 255, 255, 0.25) !important;
+}
+
+/* ---- Changelog table styles ---- */
+
+.changelog-page h1 {
+  margin: 0 0 1.25rem;
+  font-size: 1.5rem;
+}
+
+.changelog-loading,
+.changelog-error,
+.changelog-empty {
+  padding: 2rem;
+  text-align: center;
+  color: #64748b;
+  font-size: 0.95rem;
+}
+
+.changelog-error {
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+}
+
+.changelog-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+  font-size: 0.92rem;
+}
+
+.changelog-table thead {
+  background: #f1f5f9;
+}
+
+.changelog-table th {
+  text-align: left;
+  padding: 0.75rem 1rem;
+  color: #475569;
+  font-weight: 600;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.changelog-table td {
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid #f1f5f9;
+  color: #334155;
+}
+
+/* Zebra striping */
+.changelog-table tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+/* Row hover highlight */
+.changelog-table tbody tr:hover {
+  background: #eff6ff;
+}
+
+.changelog-table .col-date {
+  width: 120px;
+  white-space: nowrap;
+  color: #2563eb;
+  font-variant-numeric: tabular-nums;
+}
+
+.changelog-table .col-content {
+  word-break: break-all;
+}

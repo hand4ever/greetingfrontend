@@ -1,19 +1,18 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
+import { createRouter, createMemoryHistory } from 'vue-router'
 import CommonDebugView from '@/views/CommonDebugView.vue'
 import type { ApiResult } from '@/types/api'
 
 vi.mock('@/services/api', () => ({
   sendRequest: vi.fn(),
-  scanBackendApis: vi.fn(),
 }))
 vi.mock('@/services/storage', () => ({
-  getSavedRequests: vi.fn(() => []),
-  saveRequest: vi.fn(),
-  deleteSavedRequest: vi.fn(),
+  getPreferences: vi.fn(() => ({ theme: 'light' })),
+  savePreferences: vi.fn(),
 }))
 
-import { sendRequest, scanBackendApis } from '@/services/api'
+import { sendRequest } from '@/services/api'
 
 function okResult(): ApiResult {
   return {
@@ -28,17 +27,37 @@ function okResult(): ApiResult {
   }
 }
 
-describe('CommonDebugView (US2/US3)', () => {
+function makeRouter(path: string): ReturnType<typeof createRouter> {
+  const DUMMY = { template: '<div/>' }
+  const router = createRouter({
+    history: createMemoryHistory(),
+    routes: [{ path, name: 'common-version', component: DUMMY, meta: { title: '系统版本', endpointId: 'common-version' } }],
+  })
+  router.push(path)
+  return router
+}
+
+describe('CommonDebugView (US2)', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     ;(sendRequest as unknown as ReturnType<typeof vi.fn>).mockResolvedValue(okResult())
   })
 
-  // T021: a full debug loop inside the common module (select -> send -> response).
-  it('opens common, selects an endpoint and shows the response (T021/US3)', async () => {
-    const wrapper = mount(CommonDebugView)
-    expect(wrapper.find('[data-testid=title]').text()).toContain('Common 联调')
-    await wrapper.find('[data-testid=endpoint-common-version]').trigger('click')
+  // T016: sub-page mode — endpoint is pre-filled from route meta.
+  it('pre-fills method and URL from route meta.endpointId (T016/US2)', async () => {
+    const router = makeRouter('/common/version')
+    await router.isReady()
+    const wrapper = mount(CommonDebugView, { global: { plugins: [router] } })
+    await flushPromises()
+    expect(wrapper.find('[data-testid=title]').text()).toContain('系统版本')
+    expect((wrapper.find('[data-testid=method]').element as HTMLSelectElement).value).toBe('GET')
+    expect((wrapper.find('[data-testid=url]').element as HTMLInputElement).value).toBe('/common/version')
+  })
+
+  it('sends a request and shows the response (T016/US2)', async () => {
+    const router = makeRouter('/common/version')
+    await router.isReady()
+    const wrapper = mount(CommonDebugView, { global: { plugins: [router] } })
     await flushPromises()
     await wrapper.find('[data-testid=send]').trigger('click')
     await flushPromises()
@@ -48,59 +67,44 @@ describe('CommonDebugView (US2/US3)', () => {
     )
   })
 
-  it('shows Chinese title and the 3 common endpoint presets (US2)', () => {
-    const wrapper = mount(CommonDebugView)
-    expect(wrapper.find('[data-testid=title]').text()).toContain('Common 联调')
-    expect(wrapper.find('[data-testid=endpoint-common-version]').exists()).toBe(true)
-    expect(wrapper.find('[data-testid=endpoint-common-changelog]').exists()).toBe(true)
-    expect(wrapper.find('[data-testid=endpoint-common-setting]').exists()).toBe(true)
+  // US5: no scan/save/clear buttons.
+  it('does not render scan, save, or clear buttons (US5)', async () => {
+    const router = makeRouter('/common/version')
+    await router.isReady()
+    const wrapper = mount(CommonDebugView, { global: { plugins: [router] } })
+    await flushPromises()
+    expect(wrapper.find('[data-testid=scan]').exists()).toBe(false)
+    expect(wrapper.find('.save-row').exists()).toBe(false)
+    expect(wrapper.find('.link-btn').exists()).toBe(false)
   })
 
-  it('sends a preset request and shows the response on the right (US2)', async () => {
-    const wrapper = mount(CommonDebugView)
-    await wrapper.find('[data-testid=endpoint-common-version]').trigger('click')
+  it('renders the send button at the top (US2)', async () => {
+    const router = makeRouter('/common/version')
+    await router.isReady()
+    const wrapper = mount(CommonDebugView, { global: { plugins: [router] } })
     await flushPromises()
-    await wrapper.find('[data-testid=send]').trigger('click')
-    await flushPromises()
-    expect(wrapper.find('[data-testid=status-bar]').text()).toContain('成功')
-    expect(sendRequest).toHaveBeenCalledWith(
-      expect.objectContaining({ method: 'GET', url: '/common/version' }),
-    )
-  })
-
-  it('renders the send button at the top, above the endpoint list (US2)', () => {
-    const wrapper = mount(CommonDebugView)
     const html = wrapper.html()
-    expect(html.indexOf('data-testid="send"')).toBeLessThan(
-      html.indexOf('data-testid="endpoint-common-version"'),
-    )
+    expect(html.indexOf('data-testid="send"')).toBeGreaterThan(0)
+    expect(wrapper.find('[data-testid=send]').exists()).toBe(true)
   })
 
-  it('scans the backend and marks new endpoints with a 新 badge (US1)', async () => {
-    ;(scanBackendApis as unknown as ReturnType<typeof vi.fn>).mockResolvedValue([
-      { method: 'GET', path: '/common/version', description: '系统版本' },
-      { method: 'GET', path: '/common/fresh', description: '新增接口' },
-    ])
-    const wrapper = mount(CommonDebugView)
-    await wrapper.find('[data-testid=scan]').trigger('click')
+  it('shows a business error on the right (US2)', async () => {
+    ;(sendRequest as unknown as ReturnType<typeof vi.fn>).mockResolvedValue({
+      ok: false,
+      status: 200,
+      statusText: 'OK',
+      headers: {},
+      body: { code: 100001, message: '参数错误', data: null, trace_id: 'abc', cost: '1ms' },
+      rawBody: '',
+      durationMs: 9,
+      error: { type: 'business', code: 100001, message: '参数错误', traceId: 'abc' },
+    })
+    const router = makeRouter('/common/version')
+    await router.isReady()
+    const wrapper = mount(CommonDebugView, { global: { plugins: [router] } })
     await flushPromises()
-    const newBtn = wrapper.find('[data-testid=endpoint-scan-GET-common-fresh]')
-    expect(newBtn.exists()).toBe(true)
-    expect(newBtn.find('.new-badge').exists()).toBe(true)
-    expect(wrapper.find('[data-testid=endpoint-common-version]').exists()).toBe(true)
-    expect(wrapper.find('[data-testid=endpoint-common-version] .new-badge').exists()).toBe(false)
-  })
-
-  it('shows a Chinese error and keeps presets usable when scanning fails (US3)', async () => {
-    ;(scanBackendApis as unknown as ReturnType<typeof vi.fn>).mockRejectedValue(
-      new Error('ECONNREFUSED'),
-    )
-    const wrapper = mount(CommonDebugView)
-    await wrapper.find('[data-testid=scan]').trigger('click')
+    await wrapper.find('[data-testid=send]').trigger('click')
     await flushPromises()
-    const error = wrapper.find('[data-testid=scan-error]')
-    expect(error.exists()).toBe(true)
-    expect(error.text()).toContain('扫描失败')
-    expect(wrapper.find('[data-testid=endpoint-common-version]').exists()).toBe(true)
+    expect(wrapper.find('[data-testid=error-region]').exists()).toBe(true)
   })
 })

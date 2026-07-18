@@ -13,13 +13,6 @@ export const commonEndpoints: EndpointDef[] = [
     description: '返回后端版本、构建时间与 Go 版本',
   },
   {
-    id: 'common-changelog',
-    name: '更新日志',
-    method: 'GET',
-    path: '/common/changelog',
-    description: '返回按时间排列的更新日志列表',
-  },
-  {
     id: 'common-setting',
     name: '系统配置',
     method: 'GET',

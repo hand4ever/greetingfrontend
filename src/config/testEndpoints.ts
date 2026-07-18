@@ -1,18 +1,8 @@
 import type { EndpointDef } from '@/types/api'
 
-// Default demo endpoints exposed by the greeting backend.
-// Path params use `:name` placeholders (e.g. /demo/err/debug/:str).
-export const demoEndpoints: EndpointDef[] = [
-  {
-    id: 'welcome',
-    name: '欢迎',
-    method: 'GET',
-    path: '/',
-    description: '进入 Demo 联调的欢迎语',
-    kind: 'welcome',
-    welcomeMessage:
-      '欢迎使用 Greeting 管理后台 Demo 联调模块。\n左侧选择接口或手动构造请求，点击「发送」即可联调后端服务。',
-  },
+// Test module endpoint presets. Path params use `:name` placeholders
+// (e.g. /demo/err/debug/:str).
+export const testEndpoints: EndpointDef[] = [
   {
     id: 'demo-search',
     name: '标签搜索',
