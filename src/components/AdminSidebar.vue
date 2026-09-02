@@ -14,6 +14,7 @@ const route = useRoute()
 const ICON_CLASS: Record<string, string> = {
   flask: 'fas fa-fw fa-flask',
   plug: 'fas fa-fw fa-plug',
+  search: 'fas fa-fw fa-search',
 }
 
 function iconClass(name: string): string {

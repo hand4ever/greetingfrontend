@@ -1,0 +1,458 @@
+/* ============================================================
+   Content Inspection feature styles
+   (站点管理 / 巡检结果 / 运营看板 / 风险词库 / 通知中心)
+
+   Layered on top of sb-admin-2 (Bootstrap) + src/style.css.
+   Provides the missing class definitions that these views rely on:
+   .data-table, .modal-*, .form-*, .stat-card, .chart-card,
+   .notify-*, .filter-row, .result-layout, .ghost-btn, plus a
+   generic .pill badge system coloured via [data-*] attributes.
+   ============================================================ */
+
+/* ---- Page header (title + action button + subtitle) ---- */
+.page-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+.page-head h1 {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #0f172a;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.page-head h1::before {
+  content: "";
+  width: 5px;
+  height: 1.3rem;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #3b82f6, #2563eb);
+}
+.page-sub {
+  margin: 0.4rem 0 0;
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+/* ---- Loading / empty hint (all feature views) ---- */
+[data-testid="loading"] {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 2.5rem 0;
+  color: #64748b;
+  font-size: 0.95rem;
+}
+[data-testid="loading"]::before {
+  content: "";
+  width: 1.05rem;
+  height: 1.05rem;
+  border: 2px solid #cbd5e1;
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  animation: ins-spin 0.7s linear infinite;
+}
+@keyframes ins-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---- Data table ---- */
+.data-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 6px rgba(15, 23, 42, 0.06);
+  font-size: 0.9rem;
+}
+.data-table thead th {
+  text-align: left;
+  padding: 0.8rem 1rem;
+  background: #f8fafc;
+  color: #475569;
+  font-weight: 600;
+  border-bottom: 2px solid #e2e8f0;
+  white-space: nowrap;
+}
+.data-table tbody td {
+  padding: 0.72rem 1rem;
+  border-bottom: 1px solid #f1f5f9;
+  color: #334155;
+  vertical-align: middle;
+}
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.data-table tbody tr:nth-child(even) {
+  background: #fafcff;
+}
+.data-table tbody tr:hover {
+  background: #eff6ff;
+}
+.data-table .clickable {
+  cursor: pointer;
+}
+.data-table .col-actions {
+  white-space: nowrap;
+}
+.data-table .col-actions .link-btn {
+  margin-right: 0.4rem;
+}
+.data-table .col-actions .link-btn:last-child {
+  margin-right: 0;
+}
+.data-table .col-link {
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.data-table .col-mono {
+  font-variant-numeric: tabular-nums;
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+/* ---- Pill / badge system (colour driven by data-* attributes) ---- */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.28rem 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border-radius: 999px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.85;
+}
+/* Task / crawl status */
+.pill[data-status="done"]    { background: #ecfdf5; color: #047857; }
+.pill[data-status="running"]  { background: #eff6ff; color: #1d4ed8; }
+.pill[data-status="pending"]  { background: #f1f5f9; color: #475569; }
+.pill[data-status="failed"]   { background: #fef2f2; color: #b91c1c; }
+.pill[data-status="none"]     { background: #f1f5f9; color: #94a3b8; }
+/* Rectification status */
+.pill[data-rect=""]           { background: #f1f5f9; color: #94a3b8; }
+.pill[data-rect="confirmed"]   { background: #eff6ff; color: #1d4ed8; }
+.pill[data-rect="ignored"]     { background: #f1f5f9; color: #64748b; }
+.pill[data-rect="fixed"]       { background: #ecfdf5; color: #047857; }
+.pill[data-rect="rechecked"]   { background: #f0fdf4; color: #16a34a; }
+/* Severity */
+.pill[data-sev="high"]         { background: #fef2f2; color: #b91c1c; }
+.pill[data-sev="medium"]       { background: #fff7ed; color: #c2410c; }
+.pill[data-sev="low"]          { background: #eff6ff; color: #1d4ed8; }
+/* Enabled flag */
+.pill[data-on="true"]          { background: #ecfdf5; color: #047857; }
+.pill[data-on="false"]         { background: #f1f5f9; color: #94a3b8; }
+/* Notification level */
+.pill[data-level="info"]       { background: #eff6ff; color: #1d4ed8; }
+.pill[data-level="warning"]    { background: #fff7ed; color: #c2410c; }
+.pill[data-level="error"]      { background: #fef2f2; color: #b91c1c; }
+.pill[data-level="success"]    { background: #ecfdf5; color: #047857; }
+
+/* ---- Generic form controls (used inside modals) ---- */
+.form-label {
+  display: block;
+  margin: 0.85rem 0 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #475569;
+}
+.form-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  font-size: 0.92rem;
+  color: #0f172a;
+  background: #fff;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.form-input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+textarea.form-input {
+  resize: vertical;
+  font-family: inherit;
+}
+
+/* ---- Modal ---- */
+.modal-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 4vh 1rem;
+  overflow-y: auto;
+  z-index: 1050;
+  backdrop-filter: blur(2px);
+}
+.modal-box {
+  width: 100%;
+  max-width: 540px;
+  background: #fff;
+  border-radius: 16px;
+  padding: 1.5rem 1.75rem;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+  animation: ins-pop 0.18s ease-out;
+}
+@keyframes ins-pop {
+  from {
+    transform: translateY(8px) scale(0.98);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.modal-box h2 {
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+  color: #0f172a;
+}
+.modal-box hr {
+  border: none;
+  border-top: 1px solid #eef2f7;
+  margin: 1.1rem 0;
+}
+.ghost-btn {
+  padding: 0.55rem 1.2rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #fff;
+  color: #475569;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.ghost-btn:hover {
+  border-color: #94a3b8;
+  background: #f8fafc;
+}
+
+/* ---- Filter row (selects / labels above tables) ---- */
+.filter-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  color: #475569;
+}
+.filter-row select,
+.filter-row input {
+  padding: 0.45rem 0.7rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  background: #fff;
+  color: #0f172a;
+}
+.filter-row select:focus,
+.filter-row input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* ---- Inspect result two-column layout ---- */
+.result-layout {
+  display: grid;
+  grid-template-columns: minmax(360px, 1fr) minmax(420px, 1.3fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+@media (max-width: 980px) {
+  .result-layout {
+    grid-template-columns: 1fr;
+  }
+}
+/* .panel base look is provided by src/style.css; just space its heading. */
+.panel h2 {
+  margin: 0 0 0.9rem;
+  font-size: 1.05rem;
+  color: #0f172a;
+}
+
+/* ---- Dashboard cards ---- */
+.card-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+.stat-card {
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #eef2f7;
+  border-radius: 14px;
+  padding: 1.25rem 1.4rem;
+  box-shadow: 0 1px 8px rgba(15, 23, 42, 0.07);
+}
+.stat-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, #3b82f6, #2563eb);
+}
+.stat-num {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1;
+}
+.stat-label {
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  color: #64748b;
+}
+.chart-card {
+  background: #fff;
+  border: 1px solid #eef2f7;
+  border-radius: 14px;
+  padding: 1.25rem 1.4rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 1px 8px rgba(15, 23, 42, 0.07);
+}
+.chart-card h3 {
+  margin: 0 0 0.9rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid #eef2f7;
+  font-size: 1rem;
+  color: #0f172a;
+}
+.chart-card > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.chart-card > ul > li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.9rem;
+  background: #f8fafc;
+  border-radius: 8px;
+}
+
+/* ---- Rectification report box ---- */
+.report-box {
+  margin-top: 1.25rem;
+  background: #fff;
+  border: 1px solid #eef2f7;
+  border-radius: 14px;
+  padding: 1.25rem 1.4rem;
+  box-shadow: 0 1px 8px rgba(15, 23, 42, 0.07);
+}
+.report-box h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #0f172a;
+}
+.report-box p {
+  margin: 0.6rem 0 0.9rem;
+  color: #475569;
+  font-size: 0.9rem;
+}
+.report-box .data-table {
+  box-shadow: none;
+  border: 1px solid #eef2f7;
+}
+
+/* ---- Notifications ---- */
+.notify-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+.notify-item {
+  background: #fff;
+  border: 1px solid #eef2f7;
+  border-left: 4px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 1rem 1.2rem;
+  box-shadow: 0 1px 5px rgba(15, 23, 42, 0.05);
+  transition: 0.15s;
+}
+.notify-item.unread {
+  border-left-color: #2563eb;
+  background: #fbfdff;
+}
+.notify-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.4rem;
+  flex-wrap: wrap;
+}
+.notify-head strong {
+  font-size: 0.98rem;
+  color: #0f172a;
+}
+.notify-time {
+  margin-left: auto;
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+.notify-content {
+  margin: 0.2rem 0 0.7rem;
+  color: #475569;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+.read-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+/* The notify-level span reuses the pill look (colour via data-level). */
+.notify-level {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.28rem 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border-radius: 999px;
+  line-height: 1;
+  white-space: nowrap;
+}

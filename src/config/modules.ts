@@ -4,6 +4,9 @@ export interface SubmenuItem {
   name: string
   endpointId: string
   path: string
+  // Optional view key: when present the router renders the dedicated feature
+  // view registered in router/index.ts instead of a generic debug console.
+  view?: string
 }
 
 // Central module registry: the single source of truth that drives both the
@@ -35,6 +38,19 @@ export const modules: ModuleDef[] = [
     children: [
       { id: 'common-version', name: '系统版本', endpointId: 'common-version', path: '/common/version' },
       { id: 'common-setting', name: '系统配置', endpointId: 'common-setting', path: '/common/setting' },
+    ],
+  },
+  {
+    id: 'inspection',
+    name: '内容巡检',
+    icon: 'search',
+    path: '/inspect',
+    children: [
+      { id: 'inspect-sites', name: '站点管理', endpointId: 'inspect-sites', path: '/inspect/sites', view: 'sites' },
+      { id: 'inspect-results', name: '巡检结果', endpointId: 'inspect-results', path: '/inspect/results', view: 'results' },
+      { id: 'inspect-dashboard', name: '运营看板', endpointId: 'inspect-dashboard', path: '/inspect/dashboard', view: 'dashboard' },
+      { id: 'inspect-riskwords', name: '风险词库', endpointId: 'inspect-riskwords', path: '/inspect/risk-words', view: 'riskwords' },
+      { id: 'inspect-notifications', name: '通知中心', endpointId: 'inspect-notifications', path: '/inspect/notifications', view: 'notifications' },
     ],
   },
 ]

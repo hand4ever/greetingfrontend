@@ -7,6 +7,8 @@ import './assets/sb-admin-2.css'
 import '@fortawesome/fontawesome-free/css/all.min.css'
 // Minimal project-specific overrides layered on top of the template.
 import './style.css'
+// Content inspection feature styles (站点管理 / 巡检结果 / 运营看板 / 风险词库 / 通知中心).
+import './style-inspect.css'
 
 createApp(App).use(router).mount('#app')
 
